@@ -1,0 +1,119 @@
+{
+  "hinweis": "Mitgelieferte Szenen; die erste gilt ab Werk. Eine Szene ist nur Daten: Farben, Licht, Kamera, Plaetze und Dinge aus moebel.json. Eigene Moebel und Bildschirminhalte darf sie unter moebel und bilder selbst mitbringen.",
+  "szenen": [
+    {
+      "format": "jhmod-buero-szene",
+      "version": 1,
+      "id": "leitstand",
+      "titel": "Leitstand",
+      "farben": {
+        "boden": "#262d40",
+        "wand": "#39425c",
+        "dunkel": "#1a1f2e",
+        "hell": "#aab6cf",
+        "metall": "#56617d",
+        "akzent": "#ff5d73",
+        "holo": "#35d6ff",
+        "holo2": "#ffb545"
+      },
+      "licht": { "tag": 0.3, "oben": "#0a1022", "unten": "#1c2c50", "sterne": 0.35 },
+      "kamera": { "auge": [0, 4.3, 9.2], "ziel": [0, 1.05, -1], "winkel": 0.6, "fahrt": 0.35 },
+      "arbeitsplatz": "holotisch",
+      "plaetze": [
+        { "ort": [-2.9, 0, -2.1], "dreh": 0.2 },
+        { "ort": [0, 0, -2.3], "dreh": 0 },
+        { "ort": [2.9, 0, -2.1], "dreh": -0.2 },
+        { "ort": [-1.6, 0, 0.35], "dreh": 0.1 },
+        { "ort": [1.6, 0, 0.35], "dreh": -0.1 }
+      ],
+      "dinge": [
+        { "teil": "deck", "ort": [0, 0, 0] },
+        { "teil": "paneelwand", "ort": [0, 0, -4.3] },
+        { "teil": "bogenwand", "ort": [0, 0.95, -3.75] },
+        { "teil": "holosaeule", "ort": [-5.1, 0, -2.6], "dreh": 0.4 },
+        { "teil": "kern", "ort": [5.2, 0, -2.9] },
+        { "teil": "leuchtpflanze", "ort": [-4.7, 0, -0.6] },
+        { "teil": "drohne", "ort": [3.9, 0.3, -3.2] }
+      ]
+    },
+    {
+      "format": "jhmod-buero-szene",
+      "version": 1,
+      "id": "raumschiff",
+      "titel": "Raumschiff",
+      "farben": {
+        "boden": "#3a3350",
+        "wand": "#d7d3e6",
+        "dunkel": "#2a2440",
+        "hell": "#efecfa",
+        "metall": "#8d86ab",
+        "akzent": "#e8785a",
+        "holo": "#b48cff",
+        "holo2": "#5dffd0"
+      },
+      "licht": { "tag": 0.42, "oben": "#04030d", "unten": "#2a1650", "sterne": 1 },
+      "kamera": { "auge": [0, 3.6, 9.4], "ziel": [0, 1.35, -1], "winkel": 0.62, "fahrt": 0.5 },
+      "arbeitsplatz": "schwebepult",
+      "plaetze": [
+        { "ort": [-2.9, 0, -2.1], "dreh": 0.2 },
+        { "ort": [0, 0, -2.3], "dreh": 0 },
+        { "ort": [2.9, 0, -2.1], "dreh": -0.2 },
+        { "ort": [-1.6, 0, 0.35], "dreh": 0.1 },
+        { "ort": [1.6, 0, 0.35], "dreh": -0.1 }
+      ],
+      "dinge": [
+        { "teil": "deck", "ort": [0, 0, 0] },
+        { "teil": "panorama", "ort": [0, 0, -4.3] },
+        { "teil": "planet", "ort": [3.4, 3.2, -11], "groesse": 1.7 },
+        { "teil": "holotafel", "ort": [-4.8, 0, -1.6], "dreh": 0.5, "bild": "radar" },
+        { "teil": "holotafel", "ort": [4.8, 0, -1.6], "dreh": -0.5, "bild": "netz" },
+        { "teil": "kiste", "ort": [4.6, 0, 0], "dreh": 0.3 },
+        { "teil": "drohne", "ort": [-4.3, 0, 0.6] }
+      ]
+    },
+    {
+      "format": "jhmod-buero-szene",
+      "version": 1,
+      "id": "altbau",
+      "titel": "Altes Büro",
+      "farben": {},
+      "licht": { "tag": 1, "oben": "#e9dccb", "unten": "#e9dccb", "sterne": 0 },
+      "kamera": { "auge": [0, 4.3, 9.2], "ziel": [0, 1.05, -1], "winkel": 0.6, "fahrt": 0.35 },
+      "arbeitsplatz": "schreibtisch",
+      "plaetze": [
+        { "ort": [-2.9, 0, -2.1], "dreh": 0.2 },
+        { "ort": [0, 0, -2.3], "dreh": 0 },
+        { "ort": [2.9, 0, -2.1], "dreh": -0.2 },
+        { "ort": [-1.6, 0, 0.35], "dreh": 0.1 },
+        { "ort": [1.6, 0, 0.35], "dreh": -0.1 }
+      ],
+      "dinge": [
+        { "teil": "boden", "ort": [0, 0, 0], "farben": { "haupt": "#b98d66" } },
+        { "teil": "wand", "ort": [0, 0, -4.3] },
+        { "teil": "fenster", "ort": [-3.9, 0, -4.17] },
+        { "teil": "fenster", "ort": [3.9, 0, -4.17] },
+        { "teil": "absturztafel", "ort": [0, 0, -4.15] },
+        { "teil": "pflanze", "ort": [-5.35, 0, -3.3] },
+        { "teil": "kaffee", "ort": [5.3, 0, -3.45] }
+      ]
+    },
+    {
+      "format": "jhmod-buero-szene",
+      "version": 1,
+      "id": "leer",
+      "titel": "Leere Bühne",
+      "farben": { "boden": "#262d40", "dunkel": "#1a1f2e" },
+      "licht": { "tag": 0.5, "oben": "#0d1220", "unten": "#26314d", "sterne": 0.2 },
+      "kamera": { "auge": [0, 4.3, 9.2], "ziel": [0, 1.05, -1], "winkel": 0.6, "fahrt": 0.35 },
+      "arbeitsplatz": "holotisch",
+      "plaetze": [
+        { "ort": [-2.9, 0, -2.1], "dreh": 0.2 },
+        { "ort": [0, 0, -2.3], "dreh": 0 },
+        { "ort": [2.9, 0, -2.1], "dreh": -0.2 },
+        { "ort": [-1.6, 0, 0.35], "dreh": 0.1 },
+        { "ort": [1.6, 0, 0.35], "dreh": -0.1 }
+      ],
+      "dinge": [{ "teil": "deck", "ort": [0, 0, 0] }]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
-  "hinweis": "Demo-Team für die Zeit ohne echte Agenten. rolle ist die gespielte Persönlichkeit, spruch ein Beispiel dafür. Aussehen: Farben als #rrggbb, haar und extra nach ui/figur.js.",
+  "hinweis": "Demo-Team für die Zeit ohne echte Agenten. rolle ist die gespielte Persönlichkeit, spruch ein Beispiel dafür. Aussehen: Farben als #rrggbb, haar und extra aus aussehen.json.",
   "team": [
     { "id": "recherche", "name": "Brigitte", "rolle": "Weiß alles, sagt es auch", "zustand": "tippt", "spruch": "Dazu habe ich drei Quellen. Und eine Meinung.", "haut": "#f0c4a0", "haarfarbe": "#b9b4c7", "haar": "dutt", "hemd": "#7a5cc9", "extra": "brille" },
     { "id": "schreiber", "name": "Kevin", "rolle": "Faul, aber charmant", "zustand": "doest", "spruch": "Ich war gedanklich schon fertig.", "haut": "#e3a77c", "haarfarbe": "#5a3825", "haar": "wuschel", "hemd": "#f08a3c", "extra": "kopfhoerer" },
     { "id": "pruefer", "name": "Herr Sauer", "rolle": "Findet immer etwas", "zustand": "winkt", "spruch": "Seite zwei. Zeile vier. Wir müssen reden.", "haut": "#f3cfb3", "haarfarbe": "#3b3b42", "haar": "glatze", "hemd": "#3f7f6b", "extra": "krawatte" },
     { "id": "planer", "name": "Aylin", "rolle": "Hat für alles einen Plan", "zustand": "redet", "spruch": "Das ist Schritt drei von siebzehn.", "haut": "#c98a62", "haarfarbe": "#1f1a1c", "haar": "lang", "hemd": "#2f86d6", "extra": "keins" },
-    { "id": "morgenblick", "name": "Tobi", "rolle": "Praktikant mit zu viel Kaffee", "zustand": "jubelt", "spruch": "Guten Morgen! GUTEN MORGEN!", "haut": "#8d5a3c", "haarfarbe": "#2a1c16", "haar": "kurz", "hemd": "#e2c230", "extra": "muetze" }
+    { "id": "morgenblick", "name": "Tobi", "rolle": "Praktikant mit zu viel Kaffee", "zustand": "jubelt", "spruch": "Guten Morgen! GUTEN MORGEN!", "haut": "#8d5a3c", "haarfarbe": "#2a1c16", "haar": "kurz", "hemd": "#e2c230", "extra": "visier" }
   ]
 }

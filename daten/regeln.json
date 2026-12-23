@@ -1,0 +1,94 @@
+{
+  "hinweis": "Welche Felder eine Szene haben darf und in welchen Grenzen. Das Modul prueft jede eigene oder fremde Szene dagegen, der Baukasten baut seine Regler daraus, und KIs lesen hier, was geht. Aendert man eine Grenze, gilt sie ueberall. farbe: #rrggbb oder $name; verweis: Kennung aus moebel oder bilder; namen: frei benannte Eintraege. gesamt: szeneBytes je Szene, szenen eigene Szenen, formen alle Formen nach Wiederholungen, glas alle Bildschirme zusammen.",
+  "gesamt": { "szeneBytes": 45000, "szenen": 40, "formen": 4000, "glas": 24 },
+  "formen": {
+    "szene": {
+      "format": { "art": "wahl", "wahl": ["jhmod-buero-szene"], "pflicht": true },
+      "version": { "art": "zahl", "min": 1, "max": 1, "pflicht": true },
+      "id": { "art": "kennung", "titel": "Kennung", "pflicht": true },
+      "titel": { "art": "text", "max": 40, "titel": "Name", "pflicht": true },
+      "farben": { "art": "namen", "max": 24, "von": { "art": "farbe", "titel": "Farbe" }, "titel": "Farben" },
+      "licht": { "art": "form", "name": "licht" },
+      "kamera": { "art": "form", "name": "kamera" },
+      "arbeitsplatz": { "art": "verweis", "auf": "moebel", "titel": "Arbeitsplatz", "pflicht": true },
+      "plaetze": { "art": "liste", "max": 16, "von": { "art": "form", "name": "platz" }, "titel": "Plätze", "pflicht": true },
+      "dinge": { "art": "liste", "max": 150, "von": { "art": "form", "name": "ding" }, "titel": "Dinge", "pflicht": true },
+      "moebel": { "art": "namen", "max": 40, "von": { "art": "form", "name": "moebel" }, "titel": "Eigene Möbel" },
+      "bilder": { "art": "namen", "max": 24, "von": { "art": "form", "name": "bild" }, "titel": "Eigene Bildschirminhalte" }
+    },
+    "licht": {
+      "tag": { "art": "zahl", "min": 0, "max": 1, "titel": "Helligkeit", "schritt": 0.05 },
+      "oben": { "art": "farbe", "titel": "Himmel oben", "fest": true },
+      "unten": { "art": "farbe", "titel": "Himmel unten", "fest": true },
+      "sterne": { "art": "zahl", "min": 0, "max": 1, "titel": "Sterne", "schritt": 0.05 }
+    },
+    "kamera": {
+      "auge": { "art": "zahlen", "zahl": 3, "min": -30, "max": 30, "titel": "Ort" },
+      "ziel": { "art": "zahlen", "zahl": 3, "min": -30, "max": 30, "titel": "Ort" },
+      "winkel": { "art": "zahl", "min": 0.2, "max": 1.4, "titel": "Bildwinkel", "schritt": 0.05 },
+      "fahrt": { "art": "zahl", "min": 0, "max": 3, "titel": "Schwenk", "schritt": 0.05 }
+    },
+    "platz": {
+      "ort": { "art": "zahlen", "zahl": 3, "min": -30, "max": 30, "titel": "Ort", "pflicht": true },
+      "dreh": { "art": "zahl", "min": -3.15, "max": 3.15, "titel": "Drehung", "schritt": 0.05 }
+    },
+    "ding": {
+      "teil": { "art": "verweis", "auf": "moebel", "titel": "Stück", "pflicht": true },
+      "ort": { "art": "zahlen", "zahl": 3, "min": -30, "max": 30, "titel": "Ort", "pflicht": true },
+      "dreh": { "art": "zahl", "min": -3.15, "max": 3.15, "titel": "Drehung", "schritt": 0.05 },
+      "groesse": { "art": "zahl", "min": 0.1, "max": 6, "titel": "Größe", "schritt": 0.05 },
+      "farben": { "art": "namen", "max": 24, "von": { "art": "farbe", "titel": "Farbe" }, "titel": "Farben" },
+      "bild": { "art": "verweis", "auf": "bilder", "titel": "Bildschirm zeigt" }
+    },
+    "moebel": {
+      "titel": { "art": "text", "max": 40, "titel": "Name", "pflicht": true },
+      "gruppe": { "art": "text", "max": 24, "titel": "Gruppe" },
+      "formen": { "art": "liste", "max": 60, "von": { "art": "form", "name": "form" }, "titel": "Formen", "pflicht": true },
+      "glas": { "art": "liste", "max": 8, "von": { "art": "form", "name": "glas" }, "titel": "Bildschirme" },
+      "bewegung": { "art": "form", "name": "bewegung" }
+    },
+    "form": {
+      "ort": { "art": "zahlen", "zahl": 3, "min": -30, "max": 30, "titel": "Ort", "pflicht": true },
+      "mass": { "art": "zahlen", "zahl": 3, "min": 0.002, "max": 20, "titel": "Halbe Maße", "pflicht": true },
+      "farbe": { "art": "farbe", "titel": "Farbe", "pflicht": true },
+      "rund": { "art": "zahl", "min": 0, "max": 20, "titel": "Rundung", "schritt": 0.05 },
+      "licht": { "art": "zahl", "min": 0, "max": 1, "titel": "Leuchten", "schritt": 0.05 },
+      "dreh": { "art": "zahlen", "zahl": 3, "min": -6.3, "max": 6.3, "titel": "Drehung" },
+      "spiegeln": { "art": "janein", "titel": "Spiegeln" },
+      "kranz": { "art": "zahl", "min": 1, "max": 32, "ganz": true, "titel": "Im Kreis" },
+      "reihe": { "art": "form", "name": "reihe" }
+    },
+    "reihe": {
+      "zahl": { "art": "zahl", "min": 1, "max": 32, "ganz": true, "titel": "Anzahl", "pflicht": true },
+      "schritt": { "art": "zahlen", "zahl": 3, "min": -30, "max": 30, "titel": "Ort", "pflicht": true }
+    },
+    "glas": {
+      "ort": { "art": "zahlen", "zahl": 3, "min": -30, "max": 30, "titel": "Ort", "pflicht": true },
+      "mass": { "art": "zahlen", "zahl": 2, "min": 0.05, "max": 10, "titel": "Halbe Maße", "pflicht": true },
+      "bild": { "art": "verweis", "auf": "bilder", "titel": "Inhalt", "pflicht": true },
+      "dreh": { "art": "zahlen", "zahl": 3, "min": -6.3, "max": 6.3, "titel": "Drehung" },
+      "woelbung": { "art": "zahl", "min": 0, "max": 1.5, "titel": "Wölbung", "schritt": 0.05 },
+      "farbe": { "art": "farbe", "titel": "Farbe" }
+    },
+    "bewegung": {
+      "art": { "art": "wahl", "wahl": ["schweben", "drehen"], "titel": "Art", "pflicht": true },
+      "tempo": { "art": "zahl", "min": -10, "max": 10, "titel": "Tempo", "schritt": 0.05 },
+      "weg": { "art": "zahl", "min": 0, "max": 2, "titel": "Weg", "schritt": 0.05 }
+    },
+    "bild": {
+      "titel": { "art": "text", "max": 40, "titel": "Name", "pflicht": true },
+      "teile": { "art": "liste", "max": 24, "von": { "art": "form", "name": "bildteil" }, "titel": "Teile", "pflicht": true }
+    },
+    "bildteil": {
+      "art": { "art": "wahl", "wahl": ["text", "kurve", "balken", "ring", "raster", "netz", "zeilen", "radar", "welle"], "titel": "Art", "pflicht": true },
+      "feld": { "art": "zahlen", "zahl": 4, "min": 0, "max": 1, "titel": "Feld", "pflicht": true },
+      "text": { "art": "text", "max": 80, "titel": "Text" },
+      "ton": { "art": "wahl", "wahl": ["haupt", "zweit", "hell"], "titel": "Ton" },
+      "zahl": { "art": "zahl", "min": 1, "max": 48, "ganz": true, "titel": "Anzahl" },
+      "tempo": { "art": "zahl", "min": -10, "max": 10, "titel": "Tempo", "schritt": 0.05 },
+      "neigung": { "art": "zahl", "min": -1, "max": 1, "titel": "Neigung", "schritt": 0.05 },
+      "mitte": { "art": "janein", "titel": "Mittig" },
+      "blinkt": { "art": "zahl", "min": 0, "max": 5, "titel": "Blinken", "schritt": 0.05 }
+    }
+  }
+}

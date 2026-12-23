@@ -1,0 +1,570 @@
+{
+  "format": "jhmod-schnittstelle",
+  "version": 1,
+  "name": "buero/1",
+  "stand": "1.0",
+  "titel": "Chefbüro",
+  "zweck": "Szenen des Chefbüros ansehen, wechseln und selbst bauen.",
+  "fehler": {
+    "ablage_unlesbar": "Die gespeicherten Szenen lassen sich nicht lesen. Es wird nichts überschrieben."
+  },
+  "werkzeuge": {
+    "buero_szenen": {
+      "titel": "Szenen ansehen",
+      "wirkung": "liest",
+      "folge": "Zeigt, welche Szenen es gibt und welche gerade steht. Ändert nichts.",
+      "eingabe": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "ausgabe": {
+        "type": "object",
+        "required": [
+          "ok",
+          "jetzt",
+          "szenen"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "true: es hat geklappt."
+          },
+          "jetzt": {
+            "type": "string",
+            "description": "Kennung der Szene, die nach diesem Ruf steht."
+          },
+          "szenen": {
+            "type": "array",
+            "description": "Alle Szenen.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "titel",
+                "eigen"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Kennung."
+                },
+                "titel": {
+                  "type": "string",
+                  "description": "Name für Menschen."
+                },
+                "eigen": {
+                  "type": "boolean",
+                  "description": "true: vom Menschen oder von einer KI gebaut, änderbar und löschbar."
+                }
+              }
+            }
+          }
+        }
+      },
+      "fehler": {},
+      "beispiel": {
+        "eingabe": {},
+        "ausgabe": {
+          "jetzt": "leitstand",
+          "ok": true,
+          "szenen": [
+            {
+              "eigen": false,
+              "id": "leitstand",
+              "titel": "Leitstand"
+            },
+            {
+              "eigen": false,
+              "id": "raumschiff",
+              "titel": "Raumschiff"
+            },
+            {
+              "eigen": false,
+              "id": "altbau",
+              "titel": "Altes Büro"
+            },
+            {
+              "eigen": false,
+              "id": "leer",
+              "titel": "Leere Bühne"
+            }
+          ]
+        }
+      },
+      "seit": "1.0"
+    },
+    "buero_szene_lesen": {
+      "titel": "Eine Szene lesen",
+      "wirkung": "liest",
+      "folge": "Liest den Aufbau einer Szene. Ändert nichts.",
+      "eingabe": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung aus buero_szenen; fehlt sie, gilt die Szene, die gerade steht."
+          }
+        }
+      },
+      "ausgabe": {
+        "type": "object",
+        "required": [
+          "ok",
+          "szene"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "true: es hat geklappt."
+          },
+          "szene": {
+            "type": "object",
+            "description": "Die ganze Szene. Felder und Grenzen nennt buero_katalog mit teil regeln."
+          }
+        }
+      },
+      "fehler": {
+        "szene_unbekannt": "Diese Szene gibt es nicht."
+      },
+      "beispiel": {
+        "eingabe": {
+          "id": "mond"
+        },
+        "ausgabe": {
+          "ok": true,
+          "szene": {
+            "arbeitsplatz": "schwebepult",
+            "dinge": [
+              {
+                "ort": [
+                  0,
+                  0,
+                  0
+                ],
+                "teil": "deck"
+              }
+            ],
+            "format": "jhmod-buero-szene",
+            "id": "mond",
+            "plaetze": [
+              {
+                "ort": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "titel": "Mondbasis",
+            "version": 1
+          }
+        }
+      },
+      "seit": "1.0"
+    },
+    "buero_katalog": {
+      "titel": "Baukasten ansehen",
+      "wirkung": "liest",
+      "folge": "Zeigt Möbel, Farben, Bildschirminhalte oder Regeln. Ändert nichts.",
+      "eingabe": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "teil": {
+            "type": "string",
+            "enum": [
+              "uebersicht",
+              "regeln",
+              "farben",
+              "moebel",
+              "bilder"
+            ],
+            "description": "Welcher Teil; ohne Angabe die Übersicht mit allen Namen."
+          }
+        }
+      },
+      "ausgabe": {
+        "type": "object",
+        "required": [
+          "ok",
+          "teil",
+          "inhalt"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "true: es hat geklappt."
+          },
+          "teil": {
+            "type": "string",
+            "description": "Der gelesene Teil."
+          },
+          "inhalt": {
+            "type": "object",
+            "description": "Der Teil, nach Kennung."
+          }
+        }
+      },
+      "fehler": {
+        "teil_unbekannt": "Diesen Teil hat der Katalog nicht."
+      },
+      "beispiel": {
+        "eingabe": {
+          "teil": "farben"
+        },
+        "ausgabe": {
+          "inhalt": {
+            "akzent": "#d4483f",
+            "boden": "#8fa9c9",
+            "dunkel": "#3b3f52",
+            "haupt": "#e0ad74",
+            "hell": "#f6f2ea",
+            "holo": "#35d6ff",
+            "holo2": "#ffb545",
+            "metall": "#8d93a6",
+            "wand": "#f2dcc0"
+          },
+          "ok": true,
+          "teil": "farben"
+        }
+      },
+      "seit": "1.0"
+    },
+    "buero_szene_waehlen": {
+      "titel": "In eine Szene umziehen",
+      "wirkung": "aendert",
+      "folge": "Das Büro zeigt ab jetzt diese Szene. Lässt sich jederzeit zurückwechseln.",
+      "eingabe": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung aus buero_szenen."
+          }
+        }
+      },
+      "ausgabe": {
+        "type": "object",
+        "required": [
+          "ok",
+          "jetzt",
+          "szenen"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "true: es hat geklappt."
+          },
+          "jetzt": {
+            "type": "string",
+            "description": "Kennung der Szene, die nach diesem Ruf steht."
+          },
+          "szenen": {
+            "type": "array",
+            "description": "Alle Szenen.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "titel",
+                "eigen"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Kennung."
+                },
+                "titel": {
+                  "type": "string",
+                  "description": "Name für Menschen."
+                },
+                "eigen": {
+                  "type": "boolean",
+                  "description": "true: vom Menschen oder von einer KI gebaut, änderbar und löschbar."
+                }
+              }
+            }
+          }
+        }
+      },
+      "fehler": {
+        "szene_unbekannt": "Diese Szene gibt es nicht.",
+        "speichern_fehlgeschlagen": "Das Speichern hat nicht geklappt, alles ist wie vorher."
+      },
+      "beispiel": {
+        "eingabe": {
+          "id": "raumschiff"
+        },
+        "ausgabe": {
+          "jetzt": "raumschiff",
+          "ok": true,
+          "szenen": [
+            {
+              "eigen": false,
+              "id": "leitstand",
+              "titel": "Leitstand"
+            },
+            {
+              "eigen": false,
+              "id": "raumschiff",
+              "titel": "Raumschiff"
+            },
+            {
+              "eigen": false,
+              "id": "altbau",
+              "titel": "Altes Büro"
+            },
+            {
+              "eigen": false,
+              "id": "leer",
+              "titel": "Leere Bühne"
+            },
+            {
+              "eigen": true,
+              "id": "mond",
+              "titel": "Mondbasis"
+            }
+          ]
+        }
+      },
+      "seit": "1.0"
+    },
+    "buero_szene_sichern": {
+      "titel": "Eine eigene Szene speichern",
+      "wirkung": "aendert",
+      "folge": "Speichert eine eigene Szene und zeigt sie. Mitgelieferte bleiben heil.",
+      "eingabe": {
+        "type": "object",
+        "required": [
+          "szene"
+        ],
+        "properties": {
+          "szene": {
+            "type": "object",
+            "description": "Die ganze Szene. Felder und Grenzen nennt buero_katalog mit teil regeln."
+          },
+          "ersetzen": {
+            "type": "boolean",
+            "description": "true: eine vorhandene eigene Szene mit dieser Kennung ersetzen. Der alte Stand ist dann weg."
+          }
+        }
+      },
+      "ausgabe": {
+        "type": "object",
+        "required": [
+          "ok",
+          "jetzt",
+          "szenen"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "true: es hat geklappt."
+          },
+          "jetzt": {
+            "type": "string",
+            "description": "Kennung der Szene, die nach diesem Ruf steht."
+          },
+          "szenen": {
+            "type": "array",
+            "description": "Alle Szenen.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "titel",
+                "eigen"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Kennung."
+                },
+                "titel": {
+                  "type": "string",
+                  "description": "Name für Menschen."
+                },
+                "eigen": {
+                  "type": "boolean",
+                  "description": "true: vom Menschen oder von einer KI gebaut, änderbar und löschbar."
+                }
+              }
+            }
+          }
+        }
+      },
+      "fehler": {
+        "szene_ungueltig": "Die Szene passt nicht zu den Regeln; message nennt die Stelle.",
+        "szene_vorhanden": "Eine eigene Szene mit dieser Kennung gibt es schon.",
+        "szenen_voll": "Es sind schon so viele eigene Szenen gespeichert wie erlaubt.",
+        "szene_mitgeliefert": "Mitgelieferte Szenen bleiben, wie sie sind.",
+        "speichern_fehlgeschlagen": "Das Speichern hat nicht geklappt, alles ist wie vorher."
+      },
+      "beispiel": {
+        "eingabe": {
+          "szene": {
+            "arbeitsplatz": "schwebepult",
+            "dinge": [
+              {
+                "ort": [
+                  0,
+                  0,
+                  0
+                ],
+                "teil": "deck"
+              }
+            ],
+            "format": "jhmod-buero-szene",
+            "id": "mond",
+            "plaetze": [
+              {
+                "ort": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "titel": "Mondbasis",
+            "version": 1
+          }
+        },
+        "ausgabe": {
+          "jetzt": "mond",
+          "ok": true,
+          "szenen": [
+            {
+              "eigen": false,
+              "id": "leitstand",
+              "titel": "Leitstand"
+            },
+            {
+              "eigen": false,
+              "id": "raumschiff",
+              "titel": "Raumschiff"
+            },
+            {
+              "eigen": false,
+              "id": "altbau",
+              "titel": "Altes Büro"
+            },
+            {
+              "eigen": false,
+              "id": "leer",
+              "titel": "Leere Bühne"
+            },
+            {
+              "eigen": true,
+              "id": "mond",
+              "titel": "Mondbasis"
+            }
+          ]
+        }
+      },
+      "seit": "1.0"
+    },
+    "buero_szene_loeschen": {
+      "titel": "Eine eigene Szene löschen",
+      "wirkung": "unumkehrbar",
+      "folge": "Löscht eine selbst gebaute Szene für immer.",
+      "eingabe": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung einer eigenen Szene."
+          }
+        }
+      },
+      "ausgabe": {
+        "type": "object",
+        "required": [
+          "ok",
+          "jetzt",
+          "szenen"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "true: es hat geklappt."
+          },
+          "jetzt": {
+            "type": "string",
+            "description": "Kennung der Szene, die nach diesem Ruf steht."
+          },
+          "szenen": {
+            "type": "array",
+            "description": "Alle Szenen.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "titel",
+                "eigen"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Kennung."
+                },
+                "titel": {
+                  "type": "string",
+                  "description": "Name für Menschen."
+                },
+                "eigen": {
+                  "type": "boolean",
+                  "description": "true: vom Menschen oder von einer KI gebaut, änderbar und löschbar."
+                }
+              }
+            }
+          }
+        }
+      },
+      "fehler": {
+        "szene_unbekannt": "Diese Szene gibt es nicht.",
+        "szene_mitgeliefert": "Mitgelieferte Szenen bleiben, wie sie sind.",
+        "speichern_fehlgeschlagen": "Das Speichern hat nicht geklappt, alles ist wie vorher."
+      },
+      "beispiel": {
+        "eingabe": {
+          "id": "mond"
+        },
+        "ausgabe": {
+          "jetzt": "raumschiff",
+          "ok": true,
+          "szenen": [
+            {
+              "eigen": false,
+              "id": "leitstand",
+              "titel": "Leitstand"
+            },
+            {
+              "eigen": false,
+              "id": "raumschiff",
+              "titel": "Raumschiff"
+            },
+            {
+              "eigen": false,
+              "id": "altbau",
+              "titel": "Altes Büro"
+            },
+            {
+              "eigen": false,
+              "id": "leer",
+              "titel": "Leere Bühne"
+            }
+          ]
+        }
+      },
+      "seit": "1.0"
+    }
+  }
+}
