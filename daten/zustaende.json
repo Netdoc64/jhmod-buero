@@ -1,0 +1,12 @@
+{
+  "hinweis": "Was eine Figur gerade tut. Reihenfolge = Reihenfolge beim Antippen in der Demo. Dieselben Kennungen stehen als Haltung in ui/haltungen.js; test/daten.test.mjs prüft das.",
+  "zustaende": [
+    { "id": "tippt", "text": "arbeitet" },
+    { "id": "winkt", "text": "braucht dich" },
+    { "id": "redet", "text": "erzählt etwas" },
+    { "id": "jubelt", "text": "freut sich" },
+    { "id": "schreck", "text": "ist erschrocken" },
+    { "id": "doest", "text": "macht Pause" },
+    { "id": "streikt", "text": "streikt" }
+  ]
+}

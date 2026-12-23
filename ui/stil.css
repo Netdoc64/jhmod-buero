@@ -1,0 +1,26 @@
+/* Farben und Schrift kommen vom Host (--jd-*); fehlt ein Wert, gilt der zweite. */
+:root { color-scheme: light dark; font: 14px/1.35 var(--jd-thema-schrift, system-ui, sans-serif);
+  --text: var(--jd-tokens-text, light-dark(#1d1d1f, #eef1f6)); --leise: var(--jd-tokens-gedaempft, light-dark(#55595f, #b3bac5));
+  --karte: light-dark(#ffffffe8, #23262ee8); --akzent: var(--jd-thema-akzent, light-dark(#0a64d6, #56c2ff)); --radius: var(--jd-thema-radius, 10px); }
+body { margin: 0; color: var(--text); }
+#buero { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 320px; max-height: 900px; overflow: hidden; border-radius: var(--radius); background: light-dark(#e9dccb, #262331); }
+#bild { position: absolute; inset: 0; width: 100%; height: 100%; }
+#team { list-style: none; margin: 0; padding: 0; }
+.figur, .spruch { position: absolute; left: 0; top: 0; margin: 0; }
+.figur { font: inherit; color: inherit; display: grid; justify-items: center; transform: translate(-50%, -50%); border: 0; border-radius: var(--radius); padding: 3px 9px; background: var(--karte); cursor: pointer; white-space: nowrap; }
+.figur:hover, .figur:focus-visible { outline: 2px solid var(--akzent); }
+.figur strong { font-size: 13px; }
+.figur span { font-size: 11px; color: var(--leise); }
+.spruch { display: none; transform: translate(-50%, -100%); padding: 6px 11px; border-radius: 14px; background: var(--karte); font-size: 14px; text-align: center; width: max-content; max-width: 210px; pointer-events: none; z-index: 1; }
+[data-zustand="redet"] > .spruch, .figur:hover + .spruch, .figur:focus-visible + .spruch { display: block; }
+[data-zustand="winkt"] > .figur { outline: 2px solid #f0a020; }
+#demo, #meldung { position: absolute; margin: 0; padding: 3px 9px; border-radius: var(--radius); background: var(--karte); }
+#demo { right: 10px; top: 10px; font-size: 12px; }
+#meldung { left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 16px; }
+#meldung:empty { display: none; }
+/* Ohne 3D: die Figuren stehen als gewöhnliche Liste da. */
+.ohne3d #team { display: flex; flex-wrap: wrap; gap: 10px; padding: 60px 16px; justify-content: center; }
+.ohne3d .figur, .ohne3d .spruch { position: static; transform: none; translate: none !important; }
+.ohne3d #meldung { top: 12px; transform: translateX(-50%); }
+/* Schmal: nur der Name, der Stand bleibt fuer Vorleser lesbar. */
+@media (max-width: 640px) { .figur { padding: 1px 6px; } .figur strong { font-size: 11px; } .figur span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .spruch { font-size: 12px; max-width: 150px; } }

@@ -1,0 +1,14 @@
+{
+  "format": "jhmod-paket",
+  "version": 1,
+  "id": "buero",
+  "fassung": "0.1.0",
+  "abi": 4,
+  "titel": "Chefbüro",
+  "beschreibung": "Ein Büro für Jihads Agenten: Figuren am Schreibtisch mit eigener Rolle und Stimme, echte Arbeit, gespielte Persönlichkeit.",
+  "werkzeuge": [],
+  "origins": [],
+  "job": { "klasse": "kurz" },
+  "bedarf": { "arbeitsspeicher_mb": 64, "grafikspeicher_mb": 64, "platte_mb": 1, "cpu_kerne": 0, "netz_mb_tag": 0 },
+  "oberflaeche": { "einstieg": "index.html", "titel": "Chefbüro" }
+}
