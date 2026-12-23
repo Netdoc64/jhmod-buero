@@ -1,0 +1,81 @@
+{
+  "hinweis": "Was auf den Glasbildschirmen laeuft. feld = [links, oben, breite, hoehe] als Anteil. ton: haupt (Farbe des Schirms), zweit oder hell. Texte duerfen {name}, {stand}, {rolle}, {spruch} und {uhr} enthalten. Kurven, Balken und Zahlen sind Zierde, keine Messwerte.",
+  "bilder": {
+    "arbeit": {
+      "titel": "Arbeitsplatz",
+      "teile": [
+        { "art": "text", "feld": [0.05, 0.05, 0.6, 0.16], "text": "{name}", "ton": "hell" },
+        { "art": "text", "feld": [0.05, 0.24, 0.6, 0.1], "text": "{stand}" },
+        { "art": "zeilen", "feld": [0.05, 0.42, 0.42, 0.5], "zahl": 7, "tempo": 1 },
+        { "art": "kurve", "feld": [0.52, 0.42, 0.43, 0.3], "tempo": 1 },
+        { "art": "balken", "feld": [0.52, 0.78, 0.43, 0.15], "zahl": 14, "tempo": 0.8, "ton": "zweit" },
+        { "art": "ring", "feld": [0.8, 0.05, 0.15, 0.3], "tempo": 0.6 }
+      ]
+    },
+    "kreise": {
+      "titel": "Kreise",
+      "teile": [
+        { "art": "ring", "feld": [0.15, 0.1, 0.7, 0.7], "tempo": 0.9 },
+        { "art": "ring", "feld": [0.3, 0.25, 0.4, 0.4], "tempo": -1.4, "ton": "zweit" },
+        { "art": "text", "feld": [0.1, 0.84, 0.8, 0.1], "text": "{uhr}", "mitte": true }
+      ]
+    },
+    "netz": { "titel": "Sternennetz", "teile": [{ "art": "netz", "feld": [0.06, 0.06, 0.88, 0.88], "zahl": 14, "tempo": 0.5 }] },
+    "kurven": {
+      "titel": "Kurven",
+      "teile": [
+        { "art": "raster", "feld": [0.05, 0.08, 0.9, 0.84], "zahl": 8 },
+        { "art": "kurve", "feld": [0.05, 0.15, 0.9, 0.5], "tempo": 1 },
+        { "art": "kurve", "feld": [0.05, 0.4, 0.9, 0.45], "tempo": 0.6, "ton": "zweit" }
+      ]
+    },
+    "radar": {
+      "titel": "Radar",
+      "teile": [
+        { "art": "radar", "feld": [0.05, 0.08, 0.9, 0.7], "zahl": 6, "tempo": 1 },
+        { "art": "welle", "feld": [0.08, 0.82, 0.84, 0.12], "tempo": 2, "ton": "zweit" }
+      ]
+    },
+    "lage": {
+      "titel": "Lagebild",
+      "teile": [
+        { "art": "raster", "feld": [0.02, 0.03, 0.96, 0.94], "zahl": 12 },
+        { "art": "netz", "feld": [0.3, 0.14, 0.4, 0.72], "zahl": 22, "tempo": 0.35 },
+        { "art": "radar", "feld": [0.04, 0.14, 0.23, 0.45], "zahl": 5, "tempo": 0.8 },
+        { "art": "kurve", "feld": [0.73, 0.14, 0.23, 0.26], "tempo": 0.8 },
+        { "art": "balken", "feld": [0.73, 0.5, 0.23, 0.3], "zahl": 12, "tempo": 0.6, "ton": "zweit" },
+        { "art": "zeilen", "feld": [0.04, 0.66, 0.23, 0.26], "zahl": 5, "tempo": 0.7 },
+        { "art": "text", "feld": [0.73, 0.85, 0.23, 0.08], "text": "{uhr}", "ton": "hell" }
+      ]
+    },
+    "absturz": {
+      "titel": "Es geht bergab",
+      "teile": [
+        { "art": "raster", "feld": [0.05, 0.08, 0.9, 0.84], "zahl": 8 },
+        { "art": "kurve", "feld": [0.05, 0.12, 0.9, 0.76], "tempo": 0.7, "neigung": 0.8, "ton": "zweit" }
+      ]
+    },
+    "streik": {
+      "titel": "Streik",
+      "teile": [
+        { "art": "text", "feld": [0.05, 0.22, 0.9, 0.34], "text": "STREIK", "ton": "hell", "mitte": true, "blinkt": 1.5 },
+        { "art": "text", "feld": [0.05, 0.64, 0.9, 0.12], "text": "Kaffee oder Kampf", "mitte": true },
+        { "art": "welle", "feld": [0.05, 0.82, 0.9, 0.12], "tempo": 3 }
+      ]
+    },
+    "ruf": {
+      "titel": "Ruft dich",
+      "teile": [
+        { "art": "text", "feld": [0.05, 0.12, 0.9, 0.44], "text": "!", "ton": "hell", "mitte": true, "blinkt": 2 },
+        { "art": "text", "feld": [0.05, 0.66, 0.9, 0.14], "text": "{name} braucht dich", "mitte": true }
+      ]
+    },
+    "schlaf": {
+      "titel": "Ruhemodus",
+      "teile": [
+        { "art": "text", "feld": [0.05, 0.3, 0.9, 0.3], "text": "z z z", "mitte": true, "blinkt": 0.4 },
+        { "art": "welle", "feld": [0.1, 0.72, 0.8, 0.1], "tempo": 0.4 }
+      ]
+    }
+  }
+}

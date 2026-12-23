@@ -2,8 +2,14 @@
 
 Ein Büro für Jihads Agenten: Figuren am Schreibtisch mit eigener Rolle und Stimme, echte Arbeit, gespielte Persönlichkeit.
 
-**Stand: Anfang.** Fünf Figuren eines Demo-Teams sitzen im Büro, tippen, dösen, jubeln und streiken. Echte Agenten, Stimmen und
-Aktionen kommen noch; was wann, steht im [Bauplan](docs/BAUPLAN.md).
+**Stand: Anfang.** Fünf Figuren eines Demo-Teams tippen, dösen, jubeln und streiken: im Leitstand mit durchsichtigen Bildschirmen,
+im Raumschiff oder im alten Büro. Echte Agenten, Stimmen und Aktionen kommen noch; was wann, steht im [Bauplan](docs/BAUPLAN.md).
+
+## Eigene Szene bauen
+
+Knopf **Umbauen**: Möbel dazustellen, mit der Maus ziehen, Farben, Licht, Himmel und Kamera stellen, speichern. „Als Text teilen“ gibt
+eine Szene weiter. Oder du denkst sie dir mit Jihad aus, er hat dieselben Möglichkeiten. Eine Szene ist nur Daten, Programmieren
+musst du nicht.
 
 ## Ausprobieren
 
@@ -17,9 +23,9 @@ Dann `http://127.0.0.1:8137/` öffnen. Die Knöpfe oben schalten alle Figuren um
 
 | Teil | Ort |
 |---|---|
-| Modul: Zustand, Liste fürs Handy | [`src/`](src/lib.rs), [`jhmod.json`](jhmod.json) |
-| Oberfläche: Zeichner, Figuren, Haltungen | [`ui/`](ui/app.js) |
-| Demo-Team und Zustände | [`daten/`](daten/demo-team.json) |
+| Modul: Zustand, Prüfung, Ablage, Werkzeuge, Liste fürs Handy | [`src/`](src/lib.rs), [`jhmod.json`](jhmod.json) |
+| Oberfläche: Zeichner, Figuren, Baukasten | [`ui/`](ui/app.js) |
+| Szenen, Möbel, Bildschirme, Regeln, Demo-Team | [`daten/`](daten/szenen.json) |
 | Probeseite und Messung | [`probe/`](probe/messen.mjs) |
 
 ## Bauen und prüfen

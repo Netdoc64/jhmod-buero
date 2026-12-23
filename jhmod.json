@@ -2,13 +2,44 @@
   "format": "jhmod-paket",
   "version": 1,
   "id": "buero",
-  "fassung": "0.1.0",
+  "fassung": "0.2.0",
   "abi": 4,
   "titel": "Chefbüro",
-  "beschreibung": "Ein Büro für Jihads Agenten: Figuren am Schreibtisch mit eigener Rolle und Stimme, echte Arbeit, gespielte Persönlichkeit.",
+  "beschreibung": "Jihads Agenten als Figuren in einer Szene zum Selbstbauen: Leitstand mit durchsichtigen Bildschirmen, Raumschiff oder altes Büro. Echte Arbeit, gespielte Persönlichkeit.",
   "werkzeuge": [],
   "origins": [],
-  "job": { "klasse": "kurz" },
-  "bedarf": { "arbeitsspeicher_mb": 64, "grafikspeicher_mb": 64, "platte_mb": 1, "cpu_kerne": 0, "netz_mb_tag": 0 },
-  "oberflaeche": { "einstieg": "index.html", "titel": "Chefbüro" }
+  "job": {
+    "klasse": "kurz"
+  },
+  "bedarf": {
+    "arbeitsspeicher_mb": 64,
+    "grafikspeicher_mb": 64,
+    "platte_mb": 1,
+    "cpu_kerne": 0,
+    "netz_mb_tag": 0
+  },
+  "oberflaeche": {
+    "einstieg": "index.html",
+    "titel": "Chefbüro"
+  },
+  "bietet": [
+    "buero_szenen",
+    "buero_szene_lesen",
+    "buero_katalog",
+    "buero_szene_waehlen",
+    "buero_szene_sichern",
+    "buero_szene_loeschen"
+  ],
+  "ki": {
+    "wann": "Das Chefbüro mit den Agenten-Figuren: Szene wechseln, eine eigene Szene mit dem Menschen ausdenken, bauen oder ändern.",
+    "anleitung": "ki.md",
+    "werkzeuge": [
+      "buero_szenen",
+      "buero_szene_lesen",
+      "buero_katalog",
+      "buero_szene_waehlen",
+      "buero_szene_sichern",
+      "buero_szene_loeschen"
+    ]
+  }
 }

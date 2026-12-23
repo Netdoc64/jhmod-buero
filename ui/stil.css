@@ -1,26 +1,61 @@
 /* Farben und Schrift kommen vom Host (--jd-*); fehlt ein Wert, gilt der zweite. */
 :root { color-scheme: light dark; font: 14px/1.35 var(--jd-thema-schrift, system-ui, sans-serif);
   --text: var(--jd-tokens-text, light-dark(#1d1d1f, #eef1f6)); --leise: var(--jd-tokens-gedaempft, light-dark(#55595f, #b3bac5));
-  --karte: light-dark(#ffffffe8, #23262ee8); --akzent: var(--jd-thema-akzent, light-dark(#0a64d6, #56c2ff)); --radius: var(--jd-thema-radius, 10px); }
+  --karte: light-dark(#ffffffe8, #1b2030e0); --linie: light-dark(#0002, #fff3); --akzent: var(--jd-thema-akzent, light-dark(#0a64d6, #56c2ff)); --radius: var(--jd-thema-radius, 10px); }
 body { margin: 0; color: var(--text); }
-#buero { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 320px; max-height: 900px; overflow: hidden; border-radius: var(--radius); background: light-dark(#e9dccb, #262331); }
-#bild { position: absolute; inset: 0; width: 100%; height: 100%; }
-#team { list-style: none; margin: 0; padding: 0; }
-.figur, .spruch { position: absolute; left: 0; top: 0; margin: 0; }
-.figur { font: inherit; color: inherit; display: grid; justify-items: center; transform: translate(-50%, -50%); border: 0; border-radius: var(--radius); padding: 3px 9px; background: var(--karte); cursor: pointer; white-space: nowrap; }
-.figur:hover, .figur:focus-visible { outline: 2px solid var(--akzent); }
+[hidden] { display: none !important; }
+#buero { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 320px; max-height: 900px; overflow: hidden; border-radius: var(--radius); background: #0d1220; }
+#bild { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#team, #griffe { list-style: none; margin: 0; padding: 0; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button, select { border: 1px solid var(--linie); border-radius: calc(var(--radius) * .7); background: var(--karte); padding: 4px 10px; cursor: pointer; }
+option { background: Canvas; color: CanvasText; }
+button:hover, :focus-visible { outline: 2px solid var(--akzent); }
+button:disabled { opacity: .45; cursor: default; }
+.figur, .spruch, .griff { position: absolute; left: 0; top: 0; margin: 0; }
+.figur { display: grid; justify-items: center; transform: translate(-50%, -50%); border: 0; border-radius: var(--radius); padding: 3px 9px; white-space: nowrap; }
 .figur strong { font-size: 13px; }
 .figur span { font-size: 11px; color: var(--leise); }
 .spruch { display: none; transform: translate(-50%, -100%); padding: 6px 11px; border-radius: 14px; background: var(--karte); font-size: 14px; text-align: center; width: max-content; max-width: 210px; pointer-events: none; z-index: 1; }
 [data-zustand="redet"] > .spruch, .figur:hover + .spruch, .figur:focus-visible + .spruch { display: block; }
 [data-zustand="winkt"] > .figur { outline: 2px solid #f0a020; }
-#demo, #meldung { position: absolute; margin: 0; padding: 3px 9px; border-radius: var(--radius); background: var(--karte); }
-#demo { right: 10px; top: 10px; font-size: 12px; }
-#meldung { left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 16px; }
-#meldung:empty { display: none; }
+#leiste { position: absolute; left: 10px; top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; z-index: 2; }
+#leiste label, #demo { background: var(--karte); border-radius: var(--radius); padding: 3px 9px; font-size: 12px; }
+#leiste label select { border: 0; padding: 2px; background: transparent; }
+#meldung, #hinweis { position: absolute; margin: 0; left: 50%; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: var(--radius); background: var(--karte); z-index: 3; }
+#meldung { top: 50%; }
+#hinweis { bottom: 6px; max-width: 80%; }
+#hinweis.fehler { outline: 2px solid #ff5a4d; }
+#meldung:empty, #hinweis:empty { display: none; }
+/* Baukasten */
+.griff { transform: translate(-50%, -50%); width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: #0008; touch-action: none; cursor: grab; }
+.griff.platz { border-radius: 5px; border-color: #ffb545; }
+.griff[aria-pressed="true"] { background: var(--akzent); box-shadow: 0 0 0 4px #fff5; z-index: 1; }
+#baukasten { position: absolute; right: 0; top: 0; bottom: 0; width: 270px; box-sizing: border-box; overflow: auto; padding: 10px; background: var(--karte); backdrop-filter: blur(10px); z-index: 2; font-size: 13px; }
+#baukasten details { border-top: 1px solid var(--linie); padding: 7px 0; }
+#baukasten summary { cursor: pointer; font-weight: 600; }
+#baukasten h3 { font-size: 11px; margin: 8px 0 3px; color: var(--leise); }
+#baukasten .reihe { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+#baukasten .reihe button { padding: 3px 7px; font-size: 12px; }
+#baukasten .feld { display: grid; grid-template-columns: 92px 1fr; gap: 6px; align-items: center; margin: 5px 0; }
+#baukasten .feld input:not([type=color]), #baukasten .feld select { width: 100%; box-sizing: border-box; min-width: 0; }
+#baukasten .achsen { display: grid; }
+#baukasten .achse { font-size: 11px; color: var(--leise); }
+#baukasten input[type=color] { width: 100%; height: 24px; padding: 0; border: 0; background: none; }
+#baukasten .farben { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+#baukasten .farben .feld { grid-template-columns: 1fr 34px; margin: 2px 0; }
+#baukasten input[type=text], textarea { border: 1px solid var(--linie); border-radius: 6px; background: transparent; padding: 4px 6px; }
+textarea { width: 100%; box-sizing: border-box; height: 90px; font: 11px/1.3 ui-monospace, monospace; }
+#baukasten p { margin: 5px 0; color: var(--leise); }
+.haupt { background: var(--akzent) !important; color: light-dark(#fff, #06121c); border-color: transparent; }
 /* Ohne 3D: die Figuren stehen als gewöhnliche Liste da. */
 .ohne3d #team { display: flex; flex-wrap: wrap; gap: 10px; padding: 60px 16px; justify-content: center; }
 .ohne3d .figur, .ohne3d .spruch { position: static; transform: none; translate: none !important; }
-.ohne3d #meldung { top: 12px; transform: translateX(-50%); }
-/* Schmal: nur der Name, der Stand bleibt fuer Vorleser lesbar. */
-@media (max-width: 640px) { .figur { padding: 1px 6px; } .figur strong { font-size: 11px; } .figur span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .spruch { font-size: 12px; max-width: 150px; } }
+.ohne3d #meldung { top: 60px; }
+.ohne3d #umbauen { display: none; }
+/* Schmal: nur der Name, der Stand bleibt fuer Vorleser lesbar; der Baukasten steht unter dem Bild. */
+@media (max-width: 640px) {
+  .figur { padding: 1px 6px; } .figur strong { font-size: 11px; } .spruch { font-size: 12px; max-width: 150px; }
+  .figur span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #buero.umbau { min-height: 560px; } #baukasten { top: 45%; width: auto; left: 0; }
+}

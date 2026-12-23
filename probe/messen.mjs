@@ -49,9 +49,23 @@ try {
   const m = await js(`({ ...${ui}.bueroMessung })`);
   const karte = await js(`(() => { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unbekannt'; })()`);
   for (const [name, wie] of [['streik', "'streikt'"], ['gemischt', "['schreck','jubelt','winkt','tippt','doest']"]]) { await js(`alle(${wie})`); await warten(1300); await foto(name); }
-  await js("design('dunkel')"); await warten(300); await foto('dunkel');
+  for (const id of ['raumschiff', 'altbau', 'leer']) { await js(`szene('${id}')`); await warten(900); await foto(id); }
+  // Baukasten: etwas dazustellen, mit der echten Maus ziehen, umfaerben, speichern, wieder oeffnen.
+  await js("szene('leitstand')"); await warten(300);
+  const maus = (type, x, y) => ruf('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 });
+  const d = `${ui}.document`, klick = (text) => js(`(() => { const k = [...${d}.querySelectorAll('button')].find((b) => b.textContent === ${JSON.stringify(text)}); if (!k) throw new Error('kein Knopf ' + ${JSON.stringify(text)}); k.click(); })()`);
+  await klick('Umbauen'); await warten(300); await klick('Fliegende Drohne'); await warten(400);
+  const [gx, gy] = await js(`(() => { const r = ${d}.querySelector('.griff[aria-pressed="true"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  await maus('mousePressed', gx, gy);
+  for (let i = 1; i <= 8; i++) { await maus('mouseMoved', gx - i * 18, gy - i * 6); await warten(40); }
+  await maus('mouseReleased', gx - 144, gy - 48); await warten(300);
+  await foto('baukasten');
+  await js(`(() => { const e = [...${d}.querySelectorAll('#baukasten .farben label')].find((l) => l.textContent === 'holo').querySelector('input'); e.value = '#5dff9b'; e.dispatchEvent(new Event('input')); })()`);
+  await klick('Speichern'); await warten(500); await foto('gespeichert');
+  const gespeichert = await js('eigene()'), drohne = gespeichert[0]?.dinge.at(-1);
+  if (gespeichert.length !== 1 || drohne.teil !== 'drohne' || !(drohne.ort[0] < -0.5) || !JSON.stringify(gespeichert[0]).includes('#5dff9b')) fehler.push(`Baukasten: ${JSON.stringify(drohne)}`);
   await ruf('Emulation.setDeviceMetricsOverride', { width: 420, height: 560, deviceScaleFactor: 1, mobile: false }); await warten(400); await foto('schmal');
-  console.log(JSON.stringify({ karte, bilderJeSekunde: +(m.bilder / SEKUNDEN).toFixed(1), msJeBild: +(m.ms / m.bilder).toFixed(2), msHoechstens: +m.hoechstens.toFixed(1), teile: m.teile, fehler }, null, 1));
+  console.log(JSON.stringify({ karte, bilderJeSekunde: +(m.bilder / SEKUNDEN).toFixed(1), msJeBild: +(m.ms / m.bilder).toFixed(2), msHoechstens: +m.hoechstens.toFixed(1), teile: m.teile, glas: m.glas, fehler }, null, 1));
   if (fehler.length) process.exitCode = 1;
   await ruf('Browser.close');
 } finally { await warten(300); browser.kill(); dienst.kill(); }

@@ -10,8 +10,15 @@
   <main id="buero">
     <canvas id="bild" aria-hidden="true"></canvas>
     <ul id="team" aria-label="Team im Büro"></ul>
-    <p id="demo" hidden>Demo-Team</p>
+    <ul id="griffe" aria-label="Dinge in der Szene" hidden></ul>
+    <div id="leiste">
+      <label>Szene <select id="szenenwahl"></select></label>
+      <button id="umbauen" type="button">Umbauen</button>
+      <span id="demo" hidden>Demo-Team</span>
+    </div>
+    <section id="baukasten" aria-label="Baukasten" hidden></section>
     <p id="meldung" role="status">Das Büro wird aufgeschlossen …</p>
+    <p id="hinweis" role="status"></p>
   </main>
 </body>
 </html>

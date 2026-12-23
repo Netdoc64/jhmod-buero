@@ -1,0 +1,76 @@
+{
+  "hinweis": "Frisuren und Zubehoer der Figuren, gebaut wie Moebel (moebel.json). Orte gelten ab dem Halsansatz; $haar, $haut und $hemd kommen von der Figur. am: kopf oder rumpf.",
+  "haare": {
+    "glatze": { "titel": "Glatze", "formen": [{ "ort": [0.34, 0.36, -0.08], "mass": [0.055, 0.12, 0.2], "farbe": "$haar", "rund": 0.05, "spiegeln": true }] },
+    "kurz": {
+      "titel": "Kurz",
+      "formen": [
+        { "ort": [0, 0.56, -0.05], "mass": [0.385, 0.175, 0.345], "farbe": "$haar", "rund": 0.17 },
+        { "ort": [0, 0.4, -0.2], "mass": [0.38, 0.27, 0.18], "farbe": "$haar", "rund": 0.17 }
+      ]
+    },
+    "dutt": {
+      "titel": "Dutt",
+      "formen": [
+        { "ort": [0, 0.56, -0.05], "mass": [0.385, 0.175, 0.345], "farbe": "$haar", "rund": 0.17 },
+        { "ort": [0, 0.4, -0.2], "mass": [0.38, 0.27, 0.18], "farbe": "$haar", "rund": 0.17 },
+        { "ort": [0, 0.82, -0.1], "mass": [0.16, 0.16, 0.16], "rund": 0.16, "farbe": "$haar" }
+      ]
+    },
+    "lang": {
+      "titel": "Lang",
+      "formen": [
+        { "ort": [0, 0.56, -0.05], "mass": [0.385, 0.175, 0.345], "farbe": "$haar", "rund": 0.17 },
+        { "ort": [0, 0.4, -0.2], "mass": [0.38, 0.27, 0.18], "farbe": "$haar", "rund": 0.17 },
+        { "ort": [0.32, 0.16, -0.12], "mass": [0.09, 0.38, 0.17], "farbe": "$haar", "rund": 0.09, "spiegeln": true }
+      ]
+    },
+    "wuschel": {
+      "titel": "Wuschel",
+      "formen": [
+        { "ort": [0, 0.56, -0.05], "mass": [0.385, 0.175, 0.345], "farbe": "$haar", "rund": 0.17 },
+        { "ort": [0, 0.4, -0.2], "mass": [0.38, 0.27, 0.18], "farbe": "$haar", "rund": 0.17 },
+        { "ort": [-0.24, 0.68, 0.12], "mass": [0.13, 0.13, 0.13], "rund": 0.13, "farbe": "$haar" },
+        { "ort": [0, 0.74, 0.16], "mass": [0.13, 0.13, 0.13], "rund": 0.13, "farbe": "$haar" },
+        { "ort": [0.24, 0.68, 0.1], "mass": [0.13, 0.13, 0.13], "rund": 0.13, "farbe": "$haar" },
+        { "ort": [-0.14, 0.75, -0.12], "mass": [0.13, 0.13, 0.13], "rund": 0.13, "farbe": "$haar" },
+        { "ort": [0.16, 0.74, -0.14], "mass": [0.13, 0.13, 0.13], "rund": 0.13, "farbe": "$haar" }
+      ]
+    }
+  },
+  "extras": {
+    "keins": { "titel": "Nichts", "formen": [] },
+    "brille": {
+      "titel": "Brille",
+      "formen": [
+        { "ort": [0.14, 0.455, 0.35], "mass": [0.1, 0.012, 0.012], "farbe": "$dunkel", "spiegeln": true },
+        { "ort": [0.14, 0.255, 0.35], "mass": [0.1, 0.012, 0.012], "farbe": "$dunkel", "spiegeln": true },
+        { "ort": [0.04, 0.355, 0.35], "mass": [0.012, 0.1, 0.012], "farbe": "$dunkel", "spiegeln": true },
+        { "ort": [0.24, 0.355, 0.35], "mass": [0.012, 0.1, 0.012], "farbe": "$dunkel", "spiegeln": true }
+      ]
+    },
+    "kopfhoerer": {
+      "titel": "Kopfhörer",
+      "formen": [
+        { "ort": [0, 0.75, 0], "mass": [0.4, 0.03, 0.05], "farbe": "$dunkel" },
+        { "ort": [0.41, 0.55, 0], "mass": [0.025, 0.21, 0.045], "farbe": "$dunkel", "spiegeln": true },
+        { "ort": [0.42, 0.32, 0], "mass": [0.06, 0.13, 0.12], "farbe": "#4bc0b5", "rund": 0.05, "spiegeln": true }
+      ]
+    },
+    "muetze": {
+      "titel": "Mütze",
+      "formen": [
+        { "ort": [0, 0.64, -0.02], "mass": [0.4, 0.15, 0.37], "farbe": "#d4483f", "rund": 0.14 },
+        { "ort": [0, 0.56, 0.4], "mass": [0.27, 0.025, 0.17], "farbe": "#b83a32" }
+      ]
+    },
+    "visier": {
+      "titel": "Leuchtvisier",
+      "formen": [
+        { "ort": [0, 0.37, 0.36], "mass": [0.31, 0.07, 0.02], "farbe": "$holo", "licht": 0.9 },
+        { "ort": [0.36, 0.37, 0.14], "mass": [0.02, 0.05, 0.22], "farbe": "$dunkel", "spiegeln": true }
+      ]
+    },
+    "krawatte": { "titel": "Krawatte", "am": "rumpf", "formen": [{ "ort": [0, 0.33, 0.2], "mass": [0.045, 0.19, 0.02], "farbe": "#c23b3b" }] }
+  }
+}

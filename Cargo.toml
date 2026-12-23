@@ -1,6 +1,6 @@
 [package]
 name = "buero"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 publish = false
 description = "Ein Büro für Jihads Agenten: Figuren am Schreibtisch mit eigener Rolle und Stimme, echte Arbeit, gespielte Persönlichkeit."
